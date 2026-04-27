@@ -1,0 +1,43 @@
+# ============================================================
+# se-regimes: Transformation Family Definitions
+# Each family is a named class of admissible structural
+# operations.
+#
+# transformations.toml - defines structural operations
+# (see regimes.toml for identity response definitions)
+# ============================================================
+
+[meta]
+version = "0.1.0"
+status = "draft"
+
+[[family]]
+id = "BF"
+label = "Branching"
+description = """
+The branching transformation BF produces distinct objects from
+a single source. Identity behavior under BF depends on the
+criteria tracked by the regime.
+"""
+split_trigger_for = ["ENR"]
+
+[[family]]
+id = "decomposition"
+label = "Decomposition"
+description = """
+Decomposition changes the internal organization of a structure
+by partitioning or recomposing its parts. Identity behavior under
+decomposition depends on the criteria tracked by the regime.
+"""
+split_trigger_for = ["CTX"]
+
+[[family]]
+id = "nor_reorg"
+label = "Normative Reorganization"
+description = """
+Normative reorganization changes how normative content is
+structured without necessarily changing what it encodes.
+Identity behavior under nor_reorg depends on the criteria
+tracked by the regime.
+"""
+split_trigger_for = ["NOR"]

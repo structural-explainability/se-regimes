@@ -1,0 +1,71 @@
+# ============================================================
+# SE_MANIFEST.toml (Repository Declaration)
+# ============================================================
+
+schema = "se-manifest-2"
+
+# === Identity ===
+
+[meta]
+name = "se-regimes"
+org = "structural-explainability"
+status = "active"
+version = "0.1.0"
+
+[repo]
+class = "regimes"
+summary = "Executable identity and persistence regime kernel for the SE ecosystem."
+
+# === Structural contract ===
+
+[depends]
+optional = []
+required = [
+  "se-kernel",
+]
+
+[provides]
+# WHY: Explicit artifact ownership (core to this repository)
+artifacts = [
+  "regime-profiles",
+  "transformation-families",
+  "identity-responses",
+  "stress-reporting",
+]
+
+[scope]
+# WHY: Keep this tight and structural
+includes = [
+  "definition of regime profiles",
+  "definition of transformation families",
+  "definition of identity response vocabulary",
+  "stress testing of regime behavior",
+]
+
+excludes = [
+  "domain semantics",
+  "mapping source registries",
+  "public dashboards",
+  "analytics applications",
+  "repository orchestration",
+]
+
+[validation]
+entrypoint = "uv run python -m se_regimes report"
+
+# === Behavior / governance ===
+
+[naming]
+pattern = "se-regimes*"
+
+[governance]
+# WHY: Declares governing authority for this repository
+authority = "structural-explainability"
+
+# === External references ===
+
+[citation]
+cff = "CITATION.cff"
+
+[traceability]
+identifier_map = "data/regimes.toml"
