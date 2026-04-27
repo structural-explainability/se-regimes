@@ -146,7 +146,7 @@ def build_coverage(
 ) -> dict[str, dict[str, list[str]]]:
     """Return regime_id -> family_id -> list of case ids exercising that cell.
 
-    Empty list means no coverage for that regime × family combination.
+    Empty list means no coverage for that regime x family combination.
     """
     matrix: dict[str, dict[str, list[str]]] = {
         rid: {fid: [] for fid in registry.families} for rid in registry.regimes
