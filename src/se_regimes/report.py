@@ -34,84 +34,71 @@ def write_report(
 
     if reg_warnings:
         lines += ["## Registry warnings", ""]
-        for warning in reg_warnings:
-            lines.append(f"- {warning}")
+        for w in reg_warnings:
+            lines.append(f"- {w}")
         lines.append("")
 
-    header = "| regime |" + "".join(f" {fid} |" for fid in family_ids)
-    sep = "| --- |" + "".join(" --- |" for _ in family_ids)
-
     # --- Rule matrix (from registry, always populated) ---
-    lines.append("## Rule matrix")
-    lines.append("")
-    lines.append(
-        """_Declared responses from `src/se_regimes/data/regimes.toml` (theory-level assertions, not empirically validated)._
-_Populated from registry regardless of case coverage._"""
-    )
-    lines.append("")
-
+    lines += [
+        "## Rule matrix",
+        "",
+        "_Declared responses from `data/regimes.toml`. "
+        "Populated from registry regardless of case coverage._",
+        "",
+    ]
+    header = "| regime |" + "".join(f" {fid} |" for fid in family_ids)
+    sep = "|---|" + "".join("---|" for _ in family_ids)
     lines += [header, sep]
-    for regime_id, regime in registry.regimes.items():
-        row = f"| `{regime_id}` |"
-        for family_id in family_ids:
-            value = regime.transform_response.get(family_id, "-")
-            row += f" {value} |"
+    for rid, regime in registry.regimes.items():
+        row = f"| `{rid}` |"
+        for fid in family_ids:
+            val = regime.transform_response.get(fid, "—")
+            row += f" {val} |"
         lines.append(row)
     lines.append("")
 
-    lines.append(
-        """Legend for rule matrix:
-- PRS = Preserves identity. The transformation does not change identity under the regime.
-- BRK = Breaks identity. The transformation produces a distinct identity under the regime.
-- INH = Inherits identity.
-  The transformation does not operate on the identity criteria tracked by the regime;
-  identity is carried forward without a PRS/BRK determination at this layer."""
-    )
-    lines.append("")
-
-    # --- Case coverage matrix ---
-    lines.append("## Case coverage matrix")
-    lines.append("")
-    lines.append("_Which regime x family pairs have at least one stress-test case._")
-    lines.append("")
-
+    # --- Case coverage matrix (✓ / – per cell) ---
+    lines += [
+        "## Case coverage matrix",
+        "",
+        "_Which regime × family pairs have at least one stress-test case._",
+        "",
+    ]
     lines += [header, sep]
-    for regime_id in registry.regimes:
-        row = f"| `{regime_id}` |"
-        for family_id in family_ids:
-            cell = coverage[regime_id][family_id]
-            row += f" {'x' if cell else '-'} |"
+    for rid in registry.regimes:
+        row = f"| `{rid}` |"
+        for fid in family_ids:
+            cell = coverage[rid][fid]
+            row += f" {'✓' if cell else '–'} |"
         lines.append(row)
     lines.append("")
 
     # --- Failures ---
     if failed:
         lines += ["## Failures", ""]
-        for result in results:
-            if not result.passed:
-                lines.append(f"### {result.case.id}")
-                lines.append(f"- domain: `{result.case.domain}`")
-                lines.append(f"- candidate_regime: `{result.case.candidate_regime}`")
-                lines.append(f"- description: {result.case.description}")
-                for message in result.failures:
-                    lines.append(f"- **{message}**")
+        for r in results:
+            if not r.passed:
+                lines.append(f"### {r.case.id}")
+                lines.append(f"- domain: `{r.case.domain}`")
+                lines.append(f"- candidate_regime: `{r.case.candidate_regime}`")
+                lines.append(f"- description: {r.case.description}")
+                for msg in r.failures:
+                    lines.append(f"- **{msg}**")
                 lines.append("")
 
     # --- All cases ---
     lines += ["## All cases", ""]
-    lines.append("| id | domain | regime | expected | result |")
-    lines.append("| --- | --- | --- | --- | --- |")
-    for result in results:
-        status = "PASS" if result.passed else "FAIL"
-        expected = ", ".join(
-            f"{step.after}:{step.outcome}" for step in result.case.expected
-        )
+    lines.append("| id | domain | regime | expected | source | result |")
+    lines.append("|---|---|---|---|---|---|")
+    for r in results:
+        status = "✓" if r.passed else "✗"
+        expected_str = ", ".join(f"`{s.after}:{s.outcome}`" for s in r.case.expected)
+        source_str = f"`{r.case.source}`" if r.case.source else "—"
         lines.append(
-            f"| `{result.case.id}` | `{result.case.domain}` "
-            f"| `{result.case.candidate_regime}` | `{expected}` | {status} |"
+            f"| `{r.case.id}` | `{r.case.domain}` "
+            f"| `{r.case.candidate_regime}` | {expected_str} | {source_str} | {status} |"
         )
-
     if not results:
-        lines.append("| - | - | - | - | - |")
+        lines.append("| — | — | — | — | — | — |")
 
     path.write_text("\n".join(lines) + "\n")

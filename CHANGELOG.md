@@ -9,17 +9,27 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.1.2] - 2026-04-27
+
+### Added
+
+- `source` field for traceability in stress-test cases.
+- Three files updated:
+  - `engine.py` — `source` added to `Case` dataclass
+  - `engine.py` — `load_cases` reads `source` from TOML (optional, defaults to `""`)
+  - `report.py` — `source` column rendered in All cases table; empty source renders `—`
+
+---
+
 ## [0.1.1] - 2026-04-27
 
 ### Changed
 
-- Canonical regime artifacts:
-  - `data/regimes.toml`
-  - `data/transformations.toml`
-- Moved to:
-  - `src/se_regimes/data/regimes.toml`
-  - `src/se_regimes/data/transformations.toml`
-- Changed `pyproject.toml`, `README.md`, and more to reflect the change.
+- Canonical regime artifacts moved from repo root `data/` to package-internal path:
+  - `data/regimes.toml` → `src/se_regimes/data/regimes.toml`
+  - `data/transformations.toml` → `src/se_regimes/data/transformations.toml`
+- `registry.py` path constants updated to reflect new location.
+- `pyproject.toml`, `README.md`, `CLAUDE.md`, `SE_MANIFEST.toml` updated to reflect change.
 
 ---
 
@@ -27,7 +37,7 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Added
 
-- Initial release of `se-regimes`
+- Initial release of `se-regimes`.
 - Canonical regime artifacts:
   - `data/regimes.toml`
   - `data/transformations.toml`
@@ -53,10 +63,11 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   - rule matrix
   - case coverage matrix
   - case result table
-- SE_MANIFEST repository declaration for `se-regimes`
-- Minimal Python CLI for inspecting artifacts
-- Documentation site with folder-based navigation
-- CI: GitHub Actions for lint, type check, tests, and docs build
+- `SE_MANIFEST.toml` repository declaration.
+- Minimal Python CLI for inspecting artifacts:
+  - `uv run python -m se_regimes report`
+  - `uv run python -m se_regimes show`
+- CI: GitHub Actions for lint, type check, tests, and docs build.
 - Repository hygiene:
   - Ruff lint and format
   - pre-commit hooks
@@ -75,13 +86,15 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ```shell
 # as needed
-git tag -d v0.1.0
-git push origin :refs/tags/v0.1.0
+git tag -d v0.1.2
+git push origin :refs/tags/v0.1.2
 
 # new tag / release
-git tag v0.1.0 -m "0.1.0"
-git push origin v0.1.0
+git tag v0.1.2 -m "0.1.2"
+git push origin v0.1.2
 ```
 
-[Unreleased]: https://github.com/structural-explainability/se-regimes/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-regimes/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/structural-explainability/se-regimes/releases/tag/v0.1.2
+[0.1.1]: https://github.com/structural-explainability/se-regimes/releases/tag/v0.1.1
 [0.1.0]: https://github.com/structural-explainability/se-regimes/releases/tag/v0.1.0

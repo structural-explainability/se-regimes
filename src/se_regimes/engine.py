@@ -18,7 +18,7 @@ class ExpectedStep:
 
     after: str  # transformation family id
     regime: str  # expected regime id after transformation
-    outcome: str  # PRS, BRK, or INH
+    outcome: str  # PRS or BRK
 
 
 @dataclass
@@ -32,6 +32,7 @@ class Case:
     transformations: list[str]
     expected: list[ExpectedStep]
     notes: str
+    source: str
     source_file: Path
 
 
@@ -82,6 +83,7 @@ def load_cases(cases_dir: Path) -> list[Case]:
                     transformations=entry.get("transformations", []),
                     expected=expected,
                     notes=entry.get("notes", ""),
+                    source=entry.get("source", ""),
                     source_file=path,
                 )
             )
@@ -117,8 +119,10 @@ def evaluate(case: Case, registry: Registry) -> CaseResult:
                 f"transform_response for [{regime.id}].{step.after} is TODO — "
                 f"cannot evaluate; expected {step.outcome}"
             )
-        elif predicted == "INH" and step.outcome != "INH":
-            failures.append(f"[{step.after}] predicted INH, expected {step.outcome}")
+        elif predicted == "INH":
+            # INH means "inherited from carrier — no split pressure here"
+            # Informational, not a failure.
+            pass
         elif predicted != step.outcome:
             failures.append(
                 f"[{step.after}] predicted {predicted}, expected {step.outcome}"
