@@ -130,8 +130,8 @@ jobs:
       - name: E1) Run module entrypoints
         run: |
           uv run python -m se_regimes.registry
-          uv run python -m se_regimes.show
-          uv run python -m se_regimes.report
+          uv run python -m se_regimes show
+          uv run python -m se_regimes report
         # WHY: Validates public module entrypoints defined by the repository contract.
         # WHY: Catches CLI wiring errors, data loading issues, and report generation failures.
         # OBS: Complements pytest by exercising real execution paths.
