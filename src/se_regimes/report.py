@@ -64,7 +64,7 @@ def write_report(
         "- BRK = Breaks identity. The transformation produces a distinct identity under the regime.",
         "- INH = No split pressure established.",
         "  The transformation does not operate on the identity criteria tracked by the regime;",
-        "  no PRS/BRK determination at this layer.",
+        "  no PRS/BRK determination is made at this layer.",
         "",
     ]
 
