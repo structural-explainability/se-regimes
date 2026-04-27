@@ -62,9 +62,9 @@ def write_report(
         "",
         "- PRS = Preserves identity. The transformation does not change identity under the regime.",
         "- BRK = Breaks identity. The transformation produces a distinct identity under the regime.",
-        "- INH = Inherits identity.",
+        "- INH = No split pressure established.",
         "  The transformation does not operate on the identity criteria tracked by the regime;",
-        "  identity is carried forward without a PRS/BRK determination at this layer.",
+        "  no PRS/BRK determination at this layer.",
         "",
     ]
 

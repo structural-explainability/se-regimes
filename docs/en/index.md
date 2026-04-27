@@ -38,7 +38,7 @@ Nine regime profiles:
 
 - PRS - Preserves identity
 - BRK - Breaks identity
-- INH - Inherits identity
+- INH - No split pressure established
 
 ## Execution
 
