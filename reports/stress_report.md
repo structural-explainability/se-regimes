@@ -4,7 +4,7 @@
 
 ## Rule matrix
 
-_Declared responses from `data/regimes.toml` (theory-level assertions, not empirically validated)._
+_Declared responses from `src/se_regimes/data/regimes.toml` (theory-level assertions, not empirically validated)._
 _Populated from registry regardless of case coverage._
 
 | regime | BF | decomposition | nor_reorg |
@@ -45,6 +45,6 @@ _Which regime x family pairs have at least one stress-test case._
 
 ## All cases
 
-| id | domain | regime | result |
-| --- | --- | --- | --- |
-| - | - | - | - |
+| id | domain | regime | expected | result |
+| --- | --- | --- | --- | --- |
+| - | - | - | - | - |

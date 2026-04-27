@@ -13,8 +13,8 @@
 
 ## Owns
 
-- `data/regimes.toml` — all 9 identity and persistence regime profiles
-- `data/transformations.toml` — transformation family definitions (BF, decomposition, nor_reorg)
+- `src/se_regimes/data/regimes.toml` - all 9 identity and persistence regime profiles
+- `src/se_regimes/data/transformations.toml` - transformation family definitions (BF, decomposition, nor_reorg)
 
 ## Includes
 

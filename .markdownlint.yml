@@ -8,7 +8,7 @@
 default: true
 
 MD013:
-  line_length: 100
+  line_length: 120
   headings: false
   tables: false
   code_blocks: false

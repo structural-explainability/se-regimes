@@ -9,6 +9,20 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.1.1] - 2026-04-27
+
+### Changed
+
+- Canonical regime artifacts:
+  - `data/regimes.toml`
+  - `data/transformations.toml`
+- Moved to:
+  - `src/se_regimes/data/regimes.toml`
+  - `src/se_regimes/data/transformations.toml`
+- Changed `pyproject.toml`, `README.md`, and more to reflect the change.
+
+---
+
 ## [0.1.0] - 2026-04-27
 
 ### Added

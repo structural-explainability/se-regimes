@@ -4,14 +4,16 @@ This module loads regimes.toml and transformations.toml from the data directory.
 """
 
 from dataclasses import dataclass, field
+from importlib.resources import as_file, files
 from pathlib import Path
 import sys
 import tomllib
 from typing import Literal
 
 REPO_ROOT = Path(__file__).parent.parent.parent
-REGIMES_PATH = REPO_ROOT / "data" / "regimes.toml"
-TRANSFORMATIONS_PATH = REPO_ROOT / "data" / "transformations.toml"
+DATA_ROOT = files("se_regimes") / "data"
+REGIMES_RESOURCE = DATA_ROOT / "regimes.toml"
+TRANSFORMATIONS_RESOURCE = DATA_ROOT / "transformations.toml"
 
 Outcome = Literal["PRS", "BRK", "INH", "TODO", "—"]
 
@@ -122,13 +124,26 @@ class Registry:
 
 
 def load(
-    regimes_path: Path = REGIMES_PATH,
-    transformations_path: Path = TRANSFORMATIONS_PATH,
+    regimes_path: Path | None = None,
+    transformations_path: Path | None = None,
 ) -> Registry:
-    """Load the registry from the given TOML files, returning a Registry object."""
-    with Path.open(regimes_path, "rb") as f:
+    """Load the registry from TOML files, returning a Registry object."""
+    if regimes_path is not None and transformations_path is not None:
+        return _load_from_paths(regimes_path, transformations_path)
+
+    with (
+        as_file(REGIMES_RESOURCE) as packaged_regimes_path,
+        as_file(TRANSFORMATIONS_RESOURCE) as packaged_transformations_path,
+    ):
+        return _load_from_paths(packaged_regimes_path, packaged_transformations_path)
+
+
+def _load_from_paths(regimes_path: Path, transformations_path: Path) -> Registry:
+    """Load the registry from concrete filesystem paths."""
+    with regimes_path.open("rb") as f:
         raw_regimes = tomllib.load(f)
-    with Path.open(transformations_path, "rb") as f:
+
+    with transformations_path.open("rb") as f:
         raw_families = tomllib.load(f)
 
     registry = Registry()

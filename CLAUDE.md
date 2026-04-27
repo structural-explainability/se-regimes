@@ -37,14 +37,17 @@ uv run pytest
 ## Regime registry rules
 
 - All 9 regime profiles must be present in `regimes.toml` before any pilot case suite runs.
-- Each regime declares: `id`, `label`, `carrier`, `split_theorem`, `persistence_invariant`, `break_condition`, `transform_response`.
+- Each regime declares:
+  - `id`, `label`, `carrier`, `split_theorem`, `persistence_invariant`,
+  - `break_condition`, `transform_response`.
 - `split_theorem = null` for the three unsplit regimes.
 - `transform_response` keys must match the transformation families declared in `transformations.toml`.
 
 ## Test case rules
 
 - Each case file is TOML, discovered by glob under `cases/`.
-- Each `[[case]]` entry declares: `id`, `domain`, `description`, `candidate_regime`, `transformations`, `expected`, `notes`.
+- Each `[[case]]` entry declares:
+  - `id`, `domain`, `description`, `candidate_regime`, `transformations`, `expected`, `notes`.
 - `expected` is a list of `{ after, regime, outcome }` where `outcome` is `PRS` or `BRK`.
 - Case IDs must be unique across all files.
 
@@ -53,7 +56,8 @@ uv run pytest
 - New regime: add entry to `regimes.toml`.
 - New transformation family: add entry to `transformations.toml`, add key to each regime's `transform_response`.
 - New domain suite: add `cases/{domain}/` directory with TOML files; engine discovers automatically.
-- New invariant type: `persistence_invariant` is currently a string label; promote to callable when theory is precise enough.
+- New invariant type: `persistence_invariant` is currently a string label;
+  promote to callable when theory is precise enough.
 
 ## Dependency
 

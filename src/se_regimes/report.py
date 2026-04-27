@@ -45,7 +45,7 @@ def write_report(
     lines.append("## Rule matrix")
     lines.append("")
     lines.append(
-        """_Declared responses from `data/regimes.toml` (theory-level assertions, not empirically validated)._
+        """_Declared responses from `src/se_regimes/data/regimes.toml` (theory-level assertions, not empirically validated)._
 _Populated from registry regardless of case coverage._"""
     )
     lines.append("")
