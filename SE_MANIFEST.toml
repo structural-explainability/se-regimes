@@ -4,10 +4,10 @@
 
 schema = "se-manifest-2"
 
-# === Identity ===
+# === Repository Identity ===
 
 [meta]
-name = "se-regimes"
+name = { repo = "se-regimes", kind = "semantic", version = "main" }
 org = "structural-explainability"
 status = "active"
 version = "0.1.0"
@@ -16,13 +16,15 @@ version = "0.1.0"
 class = "regimes"
 summary = "Executable identity and persistence regime kernel for the SE ecosystem."
 
-# === Structural contract ===
+# === Dependency Declarations ===
 
 [depends]
 optional = []
 required = [
-  "se-kernel",
+  { repo = "se-kernel", kind = "semantic", version = "main" },
 ]
+
+# === Provided Artifacts ===
 
 [provides]
 # WHY: Explicit artifact ownership (core to this repository)
@@ -32,6 +34,8 @@ artifacts = [
   "identity-responses",
   "stress-reporting",
 ]
+
+# === Scope ===
 
 [scope]
 # WHY: Keep this tight and structural
