@@ -14,7 +14,8 @@
 ## Owns
 
 - `src/se_regimes/data/regimes.toml` - all 9 identity and persistence regime profiles
-- `src/se_regimes/data/transformations.toml` - transformation family definitions (BF, decomposition, nor_reorg)
+- `src/se_regimes/data/transformations.toml` - transformation family definitions
+  (BF, decomposition, nor_reorg)
 
 ## Includes
 
@@ -61,6 +62,7 @@ code .
 ```shell
 uv self update
 uv python pin 3.15
+uv lock --upgrade
 uv sync --extra dev --extra docs --upgrade
 
 uvx pre-commit install

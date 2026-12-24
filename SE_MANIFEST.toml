@@ -1,27 +1,42 @@
 # ============================================================
 # SE_MANIFEST.toml (Repository Declaration)
 # ============================================================
+# validate with:
+# uvx se-manifest-schema validate-manifest --strict
 
-schema = "se-manifest-2"
+schema = "se-manifest-schema"
+schema_version = "0.9.0"
+schema_url = "https://raw.githubusercontent.com/structural-explainability/se-manifest-schema/main/manifest-schema.toml"
+
+# === Framework Context ===
+
+[meta]
+framework = "Structural Explainability"
+framework_url = "https://github.com/structural-explainability"
+purpose = "Declares this repository's role in the Structural Explainability ecosystem."
 
 # === Repository Identity ===
 
-[meta]
-name = { repo = "se-regimes", kind = "semantic", version = "main" }
-org = "structural-explainability"
-status = "active"
-version = "0.1.0"
-
-[repo]
+[repository]
+organization = "structural-explainability"
+name = "se-regimes"
 class = "regimes"
+status = "active"
+since = "2026"
 summary = "Executable identity and persistence regime kernel for the SE ecosystem."
+
+# === Layer Position ===
+
+[layer]
+space = "structural-explainability"
+role = "regime-execution"
 
 # === Dependency Declarations ===
 
 [depends]
 optional = []
 required = [
-  { repo = "se-kernel", kind = "semantic", version = "main" },
+  { repository = "se-kernel", kind = "semantic", version = "main" },
 ]
 
 # === Provided Artifacts ===
@@ -66,10 +81,17 @@ pattern = "se-regimes*"
 # WHY: Declares governing authority for this repository
 authority = "structural-explainability"
 
+# === Compatibility ===
+
+[compatibility]
+constitution = "se-constitution"
+kernel = "se-kernel"
+
 # === External references ===
 
 [citation]
 cff = "CITATION.cff"
+preferred = "CITATION.cff"
 
 [traceability]
 identifier_map = "src/se_regimes/data/regimes.toml"

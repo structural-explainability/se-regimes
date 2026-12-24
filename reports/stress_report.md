@@ -4,7 +4,8 @@
 
 ## Rule matrix
 
-_Declared responses from the regime registry (se-regimes): theory-level assertions, not empirically validated._
+_Declared responses from the regime registry (se-regimes):
+theory-level assertions, not empirically validated._
 _Populated from registry regardless of case coverage._
 
 | regime | BF | decomposition | nor_reorg |

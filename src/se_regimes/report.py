@@ -42,7 +42,8 @@ def write_report(
     lines += [
         "## Rule matrix",
         "",
-        "_Declared responses from the regime registry (se-regimes): theory-level assertions, not empirically validated._\n"
+        "_Declared responses from the regime registry (se-regimes):\n"
+        "theory-level assertions, not empirically validated._\n"
         "_Populated from registry regardless of case coverage._",
         "",
     ]
